@@ -1,323 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="WELSHIRE — Architecture, Engineering, Urban Planning, Interior Design, Landscape Design, Construction and Project Consultancy in Kampala, Uganda.">
-<title>WELSHIRE — Architecture & Design Consultancy</title>
-<style>
-  /* Typography intentionally uses a clean Helvetica/Arial-style grotesk to closely match
-     the supplied reference screenshots. */
-  :root{
-    --black:#171717;
-    --soft:#f5f5f2;
-    --white:#fff;
-    --line:#deded9;
-    --muted:#5e5e5a;
-    --blue:#0757ff;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--soft);color:var(--black);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;line-height:1.45}
-  a{color:inherit;text-decoration:none}
-  img{width:100%;height:100%;object-fit:cover;display:block}
-  .wrap{width:min(1400px,calc(100% - 80px));margin:auto}
-  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(245,245,242,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(222,222,217,.8)}
-  nav{height:86px;display:flex;align-items:center;justify-content:space-between}
-  .logo{display:flex;align-items:center;height:48px}
-  .logo img{width:170px;height:48px;object-fit:contain;object-position:left center}
-  .navlinks{display:flex;gap:34px;text-transform:uppercase;font-size:12px;letter-spacing:.05em}
-  .navlinks a:hover{opacity:.55}
-  .menu{display:none;border:0;background:none;font-size:25px}
-  .hero{padding:155px 0 75px;min-height:100vh;display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:end}
-  .eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.11em;margin-bottom:28px}
-  h1,h2,h3,p{margin-top:0}
-  h1{font-size:clamp(52px,7vw,104px);line-height:.92;letter-spacing:-.055em;font-weight:400;max-width:850px}
-  .hero-copy p{font-size:19px;line-height:1.4;max-width:570px;margin:30px 0 34px;color:#3e3e3a}
-  .btn{display:inline-flex;align-items:center;gap:25px;border:1px solid var(--black);padding:15px 18px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-  .btn:hover{background:var(--black);color:#fff}
-  .hero-image{height:680px;position:relative}
-  .hero-image img{filter:saturate(.92)}
-  .caption{position:absolute;left:18px;bottom:18px;background:rgba(20,20,20,.84);color:#fff;padding:10px 13px;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
-  section{padding:120px 0}
-  .section-title{font-size:clamp(42px,5.4vw,82px);line-height:.96;letter-spacing:-.055em;font-weight:400}
-  .section-intro{font-size:18px;max-width:560px;color:var(--muted)}
-  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:65px}
-  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-  .service{min-height:230px;padding:28px 30px 35px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
-  .service .icon{width:48px;height:48px;border-radius:50%;background:#f1f1ee;display:flex;align-items:center;justify-content:center;margin-bottom:35px;font-size:20px}
-  .service h3{font-size:27px;letter-spacing:-.035em;font-weight:400;margin-bottom:12px}
-  .service p{font-size:14px;color:var(--muted);max-width:360px;margin:0}
-  .projects{background:#fff}
-  .project-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
-  .project-feature{height:720px;position:relative;overflow:hidden}
-  .project-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
-  .project-card{position:relative;overflow:hidden;min-height:350px}
-  .project-card img,.project-feature img{transition:transform .7s ease}
-  .project-card:hover img,.project-feature:hover img{transform:scale(1.035)}
-  .project-overlay{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 25px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
-  .project-overlay small{text-transform:uppercase;font-size:10px;letter-spacing:.12em}
-  .project-overlay h3{font-size:32px;font-weight:400;letter-spacing:-.035em;margin:5px 0 0}
-  .project-list{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
-  .mini-project{height:240px;position:relative;overflow:hidden}
-  .mini-project .project-overlay{padding:55px 18px 18px}
-  .mini-project .project-overlay h3{font-size:20px}
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:100px}
-  .about-copy{font-size:20px;max-width:620px}
-  .about-copy p{margin-bottom:24px}
-  .statement{font-size:clamp(32px,4vw,58px);line-height:1.02;letter-spacing:-.045em}
-  .process{border-top:1px solid var(--line)}
-  .step{display:grid;grid-template-columns:80px 1fr 1.1fr;gap:25px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
-  .step-num{font-size:12px}
-  .step h3{font-size:28px;font-weight:400;margin:0;letter-spacing:-.035em}
-  .step p{font-size:15px;color:var(--muted);margin:0;max-width:500px}
-  .faq{background:#fff}
-  .faq-list{border-top:1px solid var(--line)}
-  details{border-bottom:1px solid var(--line)}
-  summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:70px 1fr 35px;gap:30px;align-items:start;padding:30px 0;font-size:29px;line-height:1.12;letter-spacing:-.035em}
-  summary::-webkit-details-marker{display:none}
-  .faq-x{font-size:22px;line-height:1}
-  details[open] .faq-x{transform:rotate(45deg)}
-  .faq-answer{padding:0 65px 35px 100px;max-width:1100px;font-size:18px;color:var(--muted)}
-  .contact{background:var(--black);color:#fff}
-  .contact .section-intro{color:#aaa}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
-  .contact h2{font-size:clamp(48px,6vw,90px);font-weight:400;line-height:.92;letter-spacing:-.055em}
-  .contact-info{display:grid;gap:25px;align-content:end}
-  .contact-item{border-top:1px solid #40403d;padding-top:14px}
-  .contact-item span{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.12em;color:#999;margin-bottom:6px}
-  .contact-item a{font-size:21px}
-  .contact .btn{border-color:#fff;color:#fff;margin-top:30px}
-  .contact .btn:hover{background:#fff;color:#171717}
-  footer{background:var(--black);color:#777;border-top:1px solid #383836;padding:24px 0;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-  footer .wrap{display:flex;justify-content:space-between}
-  @media(max-width:950px){
-    .wrap{width:min(100% - 40px,700px)}
-    .navlinks{display:none}
-    .menu{display:block}
-    .hero{grid-template-columns:1fr;gap:35px;padding-top:125px}
-    .hero-image{height:60vh}
-    .section-head,.about,.contact-grid{grid-template-columns:1fr;gap:25px}
-    .service-grid{grid-template-columns:1fr 1fr}
-    .project-grid{grid-template-columns:1fr}
-    .project-feature{height:600px}
-    .project-list{grid-template-columns:1fr 1fr}
-    .step{grid-template-columns:50px 1fr}
-    .step p{grid-column:2}
-    summary{font-size:24px;grid-template-columns:45px 1fr 25px}
-    .faq-answer{padding-left:75px}
-  }
-  @media(max-width:600px){
-    .wrap{width:calc(100% - 28px)}
-    nav{height:72px}
-    .logo img{width:140px;height:40px}
-    .hero{padding-top:105px}
-    h1{font-size:54px}
-    .hero-image{height:52vh}
-    section{padding:80px 0}
-    .service-grid{grid-template-columns:1fr}
-    .service{min-height:210px}
-    .project-feature{height:440px}
-    .project-side{grid-template-rows:320px 320px}
-    .project-list{grid-template-columns:1fr}
-    .mini-project{height:300px}
-    summary{font-size:20px;gap:15px}
-    .faq-answer{padding:0 20px 25px 60px;font-size:16px}
-    footer .wrap{display:block}
-    footer p:last-child{margin-top:8px}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welshire — Architecture, Design & Construction</title>
+<meta name="description" content="Welshire is a premium architecture, interior design and construction firm delivering exceptional residential, commercial, hospitality and mixed-use projects in Uganda and East Africa.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://welshire.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welshire — Architecture, Design & Construction">
+<meta property="og:description" content="Welshire is a premium architecture, interior design and construction firm delivering exceptional residential, commercial, hospitality and mixed-use projects in Uganda and East Africa.">
+<meta property="og:url" content="https://welshire.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Welshire — Architecture, Design & Construction">
+<meta name="twitter:description" content="Welshire is a premium architecture, interior design and construction firm delivering exceptional residential, commercial, hospitality and mixed-use projects in Uganda and East Africa.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<div id="site-header"></div>
+<main>
 
-<header>
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="#home"><img src="images/logo.png" alt="WELSHIRE"></a>
-      <div class="navlinks">
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <button class="menu" aria-label="Menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
-    </nav>
+<section class="hero">
+  <div class="hero-image image-frame" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=88" alt="" fetchpriority="high">
   </div>
-</header>
-
-<main id="home">
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <div class="eyebrow">WELSHIRE · Architecture & Design Consultancy</div>
-      <h1>Architecture shaped around how you live.</h1>
-      <p>We create thoughtful spaces across architecture, engineering, interiors, landscape and construction — from the first idea to the finished project.</p>
-      <a class="btn" href="#projects">View selected projects <span>↗</span></a>
-    </div>
-    <div class="hero-image">
-      <img src="images/residential-villa.png" alt="WELSHIRE residential architecture project">
-      <div class="caption">Featured project · Residential</div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Services</h2>
-        <p class="section-intro">A complete design and project consultancy covering the built environment from concept and planning through construction.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service"><div class="icon">⌂</div><h3>Architecture</h3><p>Residential and commercial architectural design, concept development, design development and construction documentation.</p></article>
-        <article class="service"><div class="icon">⌁</div><h3>Engineering</h3><p>Integrated technical coordination to support safe, practical and buildable design solutions.</p></article>
-        <article class="service"><div class="icon">＋</div><h3>Urban Planning</h3><p>Planning and development thinking that responds to site, context, access, land use and the wider built environment.</p></article>
-        <article class="service"><div class="icon">▣</div><h3>Interior Design</h3><p>Interior concepts, space planning, material selection and cohesive environments connected to the architecture.</p></article>
-        <article class="service"><div class="icon">♧</div><h3>Landscape Design</h3><p>Outdoor environments that strengthen the relationship between buildings, gardens, circulation and natural context.</p></article>
-        <article class="service"><div class="icon">R</div><h3>Project Management</h3><p>Professional coordination and project guidance from early decisions through implementation.</p></article>
-        <article class="service"><div class="icon">▤</div><h3>Construction</h3><p>Construction planning and implementation support focused on quality, coordination and efficient delivery.</p></article>
-        <article class="service"><div class="icon">◈</div><h3>Land Surveying</h3><p>Site information and surveying support to establish accurate conditions for design and development.</p></article>
-        <article class="service"><div class="icon">▥</div><h3>General Contracting</h3><p>Coordinated construction services for clients seeking an integrated path from design to delivery.</p></article>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow" style="color:rgba(255,255,255,.7)">Architecture / Interiors / Construction</div>
+      <h1 class="display">Spaces designed with purpose, built with precision.</h1>
+      <p class="hero-sub">Welshire brings design and delivery together to create considered residential, commercial, hospitality and mixed-use environments.</p>
+      <div class="hero-meta">
+        <div class="scroll-cue"><span></span> Explore our work</div>
+        <a class="button" href="contact.html">Start a project <span>→</span></a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="projects" class="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Selected projects</h2>
-        <p class="section-intro">A growing portfolio of residential, development and hospitality work. Explore the design language, material choices and site responses behind each project.</p>
-      </div>
-
-      <div class="project-grid">
-        <a class="project-feature" href="#contact">
-          <img src="images/modern-residence.png" alt="Modern tropical residence">
-          <div class="project-overlay"><small>01 · Residential · Contemporary</small><h3>Modern Tropical Residence</h3></div>
-        </a>
-        <div class="project-side">
-          <a class="project-card" href="#contact">
-            <img src="images/gulu-heights.png" alt="Gulu Heights luxury accommodation">
-            <div class="project-overlay"><small>02 · Hospitality · Gulu</small><h3>Gulu Heights</h3></div>
-          </a>
-          <a class="project-card" href="#contact">
-            <img src="images/residential-villa.png" alt="Classic residential villa">
-            <div class="project-overlay"><small>03 · Residential · Villa</small><h3>Courtyard Villa</h3></div>
-          </a>
-        </div>
-      </div>
-
-      <div class="project-list">
-        <a class="mini-project" href="#contact"><img src="images/residential-concept.jpg" alt="Residential concept"><div class="project-overlay"><small>04 · Development</small><h3>Residential Collection</h3></div></a>
-        <a class="mini-project" href="#contact"><img src="images/gulu-heights.png" alt="Hospitality project"><div class="project-overlay"><small>05 · Hospitality</small><h3>Urban Accommodation</h3></div></a>
-        <a class="mini-project" href="#contact"><img src="images/modern-residence.png" alt="Contemporary house"><div class="project-overlay"><small>06 · Residential</small><h3>Contemporary House</h3></div></a>
-        <div class="mini-project" style="background:#ecece8;display:flex;align-items:center;padding:28px">
-          <div>
-            <div class="eyebrow">Your project</div>
-            <h3 style="font-size:32px;font-weight:400;line-height:1.02;letter-spacing:-.04em">Have a project that belongs here?</h3>
-            <a href="#contact" style="display:inline-block;margin-top:20px;text-transform:uppercase;font-size:11px;letter-spacing:.08em">Start a conversation ↗</a>
-          </div>
-        </div>
-      </div>
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Selected<br><span class="serif">work.</span></h2>
+      <p>Projects shaped by context, material, proportion and a disciplined approach to delivery.</p>
     </div>
-  </section>
+    <div id="featured-projects" class="projects-grid"></div>
+  </div>
+</section>
 
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <div class="eyebrow">About WELSHIRE</div>
-        <div class="statement">We design with purpose, clarity and a strong sense of place.</div>
-      </div>
-      <div class="about-copy">
-        <p>WELSHIRE is an architecture and built-environment consultancy based in Ntinda, Kampala. Our work brings together architectural design, technical thinking and project coordination.</p>
-        <p>We believe good design should be beautiful, practical and responsive to the people who use it. Every project begins by understanding the brief, the site and the client's priorities.</p>
-        <p>From custom homes and residential developments to hospitality and commercial spaces, we aim to turn ambitious ideas into clear, buildable solutions.</p>
-      </div>
+<section>
+  <div class="container intro">
+    <div class="eyebrow reveal">Welshire / 01</div>
+    <div class="intro-copy reveal">
+      <p>We bring architecture, interiors, construction, landscape and project management together under one roof.</p>
+      <p class="muted">The result is a more coherent journey from ambition to built reality — with design quality and technical execution considered together.</p>
+      <a class="button" href="about.html">Discover Welshire →</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Our process</h2>
-        <p class="section-intro">A clear, collaborative process keeps design decisions understandable and the project moving forward.</p>
-      </div>
-      <div class="process">
-        <div class="step"><div class="step-num">01</div><h3>Consultation</h3><p>We discuss your vision, site, budget, priorities and project requirements.</p></div>
-        <div class="step"><div class="step-num">02</div><h3>Concept Design</h3><p>We develop the initial architectural direction, spatial ideas and visual language.</p></div>
-        <div class="step"><div class="step-num">03</div><h3>Design Development</h3><p>The preferred concept is refined through plans, elevations, materials and coordinated technical decisions.</p></div>
-        <div class="step"><div class="step-num">04</div><h3>Documentation</h3><p>We prepare the drawings and information required for approvals, pricing and construction.</p></div>
-        <div class="step"><div class="step-num">05</div><h3>Delivery</h3><p>We support coordination and implementation so the built result stays aligned with the design intent.</p></div>
-      </div>
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>What we<br><span class="serif">do.</span></h2>
+      <p>Integrated expertise for clients who expect more from every stage of a project.</p>
     </div>
-  </section>
+    <div class="services-grid">
+      <a class="service-item reveal" href="services/architecture.html"><span class="service-num">01</span><span><h3>Architecture</h3><p>Concept, planning, design development and technical documentation.</p></span><span class="arrow">↗</span></a>
+      <a class="service-item reveal" href="services/interior-design.html"><span class="service-num">02</span><span><h3>Interior Design</h3><p>Atmosphere, spatial planning, materials, furniture and detailing.</p></span><span class="arrow">↗</span></a>
+      <a class="service-item reveal" href="services/construction.html"><span class="service-num">03</span><span><h3>Construction</h3><p>Preconstruction, procurement, build execution, quality and handover.</p></span><span class="arrow">↗</span></a>
+      <a class="service-item reveal" href="services/project-management.html"><span class="service-num">04</span><span><h3>Project Management</h3><p>Programme, coordination, cost awareness and delivery oversight.</p></span><span class="arrow">↗</span></a>
+      <a class="service-item reveal" href="services/landscape-design.html"><span class="service-num">05</span><span><h3>Landscape Design</h3><p>Outdoor environments that extend architecture into the site.</p></span><span class="arrow">↗</span></a>
+      <a class="service-item reveal" href="services/land-surveying.html"><span class="service-num">06</span><span><h3>Land Surveying</h3><p>Site information, topography, setting out and technical data.</p></span><span class="arrow">↗</span></a>
+    </div>
+  </div>
+</section>
 
-  <section id="faq" class="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Frequently asked questions</h2>
-        <p class="section-intro">Answers to common questions about our architectural design and consultancy services.</p>
-      </div>
-      <div class="faq-list">
-        <details open>
-          <summary><span>×</span><span>What architectural design services do you offer?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">We offer a full range of architectural design services including residential, commercial, landscape, interior design, 3D rendering, space planning and construction planning.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>What types of projects do you work on?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">Our portfolio includes custom homes, residential developments, hospitality and accommodation projects, commercial spaces and other built-environment projects.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>What is your architectural design process step-by-step?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">Our process generally moves through consultation, schematic or concept design, design development, construction documentation, approvals and support through construction.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>How long does a typical custom home design project take?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">The timeline depends on the size, complexity, approvals and level of detail required. We establish a project programme with the client at the beginning rather than assuming one fixed timeline.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>Do you offer 3D walkthroughs or renderings?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">Yes. We can develop photorealistic 3D renderings and visual presentations to help clients understand the proposed design before construction.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>What makes WELSHIRE's design approach unique?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">We focus on practical, context-responsive architecture, with close attention to proportion, circulation, materials, natural light, landscape and the client's everyday experience.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>Can you work within a specific project budget?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">Yes. Budget is considered from the beginning so that design decisions, materials, scope and construction priorities can be developed around the client's available investment.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>How involved are clients during the design process?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">Clients are involved at key decision points throughout the process. We use drawings, material references and 3D visuals where appropriate to make design decisions easier to understand.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>Can you help with permits and construction?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">We can provide project-specific guidance and coordinate the architectural information required for approvals and construction. The exact scope depends on the project and the professional appointments involved.</div>
-        </details>
-        <details>
-          <summary><span>×</span><span>How much does architectural design cost?</span><span class="faq-x">+</span></summary>
-          <div class="faq-answer">Fees vary according to project type, size, scope and level of service. Contact WELSHIRE for a project-specific consultation and quotation.</div>
-        </details>
-      </div>
+<section class="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>From vision<br><span class="serif">to reality.</span></h2>
+      <p>One integrated process. Clear decisions. A project that remains coherent as it moves from idea to construction.</p>
     </div>
-  </section>
+    <div class="process-grid">
+      <div class="process-item reveal"><span class="eyebrow">01</span><h3>Discover</h3><p>Understand the brief, site, ambitions and constraints.</p></div>
+      <div class="process-item reveal"><span class="eyebrow">02</span><h3>Concept</h3><p>Establish the architectural idea and experience.</p></div>
+      <div class="process-item reveal"><span class="eyebrow">03</span><h3>Design</h3><p>Refine spaces, materials and technical systems.</p></div>
+      <div class="process-item reveal"><span class="eyebrow">04</span><h3>Document</h3><p>Develop the information required for approvals and construction.</p></div>
+      <div class="process-item reveal"><span class="eyebrow">05</span><h3>Build</h3><p>Coordinate people, materials, quality and programme.</p></div>
+      <div class="process-item reveal"><span class="eyebrow">06</span><h3>Deliver</h3><p>Complete, hand over and close the project with care.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <div class="eyebrow">Start a project</div>
-        <h2>Let's discuss your next project.</h2>
-        <a class="btn" href="https://wa.me/256772760675">Chat on WhatsApp ↗</a>
-      </div>
-      <div class="contact-info">
-        <div class="contact-item"><span>Email</span><a href="mailto:ewelishe@gmail.com">ewelishe@gmail.com</a></div>
-        <div class="contact-item"><span>Phone / WhatsApp</span><a href="tel:+256772760675">0772760675</a></div>
-        <div class="contact-item"><span>Studio</span><a href="#home">Ntinda, Kampala · Uganda</a></div>
-      </div>
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Built for<br><span class="serif">ambition.</span></h2>
+      <p>Welshire works across the project types where design quality, technical discipline and execution matter most.</p>
     </div>
-  </section>
+    <div class="markets">
+      <div class="market reveal"><div class="eyebrow">01 / Private</div><h3>High-end<br>residential</h3><p>Distinctive homes designed around the way you want to live.</p></div>
+      <div class="market reveal"><div class="eyebrow">02 / Development</div><h3>Commercial &<br>mixed-use</h3><p>Development environments designed for value, identity and long-term performance.</p></div>
+      <div class="market reveal"><div class="eyebrow">03 / Hospitality</div><h3>Hotels &<br>hospitality</h3><p>Places where architecture, landscape and experience become one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container faq-wrap">
+    <div class="faq-intro reveal">
+      <div class="eyebrow accent">[ FAQs ]</div>
+      <h2>Frequently<br>Asked <span class="serif">Questions</span></h2>
+      <p>Starting an architectural or construction project can raise important questions. Here are some of the things clients ask before working with Welshire.</p>
+      <a class="button" href="contact.html">Got a question? →</a>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">What types of projects does Welshire specialize in?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Welshire focuses on high-end residential, commercial, institutional, hospitality and mixed-use projects, with an integrated approach spanning design and delivery.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">How much do your services cost?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Fees depend on the project scope, complexity, location and services required. We prefer to understand the brief before preparing a tailored proposal.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">How does the design process work?<span class="faq-icon">+</span></button><div class="faq-answer"><p>We typically move through discovery, concept, design development, documentation, approvals and delivery. The exact sequence is adapted to the project.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">Do you offer sustainable design options?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. Climate-responsive design, shading, natural ventilation, daylight, landscape and material choices can be integrated from the earliest design decisions.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">Can Welshire help with permits and approvals?<span class="faq-icon">+</span></button><div class="faq-answer"><p>We can coordinate the design information and approval process appropriate to the project and jurisdiction, working with the relevant consultants and authorities.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">Do you work on renovations or extensions?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. We can work with existing buildings where the brief calls for renovation, extension, adaptation or a complete transformation.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">How long does a typical project take?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Timelines vary significantly by scale, approvals and construction complexity. A project programme is developed once the scope and constraints are understood.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">What should I prepare for our first meeting?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Bring whatever you already know: site information, approximate budget, desired spaces, inspiration and a clear description of what you hope to achieve. We can help structure the rest.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">Do you provide 3D renderings or visualizations?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. 3D visualization can be used throughout the design process to communicate spatial ideas, materials, lighting and the intended final experience.</p></div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">How do I get started?<span class="faq-icon">+</span></button><div class="faq-answer"><p>Call or WhatsApp Welshire. Tell us what you are planning, where the project is located and what stage you are at. We will guide you through the next step.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container reveal">
+    <div class="eyebrow">Your project / Next step</div>
+    <h2>Have a project<br>worth building?</h2>
+    <div class="cta-row">
+      <a class="button filled" href="tel:+256700000000">Call Welshire →</a>
+      <a class="button" href="https://wa.me/256700000000" target="_blank" rel="noopener">WhatsApp Welshire →</a>
+    </div>
+  </div>
+</section>
+
 </main>
-
-<footer>
-  <div class="wrap"><p>© 2026 WELSHIRE</p><p>Architecture · Engineering · Design · Construction</p></div>
-</footer>
+<div id="site-footer"></div>
+<script src="assets/js/projects.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
